@@ -1,0 +1,584 @@
+﻿--select fname + ' ' + lname as N'نام کامل' , emp_id
+--from employee
+----...
+--select * 
+--from dbo.employee
+----...
+--select fname+' '+lname , emp_id , month (hire_date) as month
+--from employee
+--order by month desc
+--...
+--select * 
+--from publishers
+--where country = 'usa'
+--....
+--select * 
+--from publishers
+--where country = 'germany' or country = 'france'
+--.....
+--select * 
+--from publishers
+--where country in ('germany' , 'france')
+--...
+--select * 
+--from sales
+--where YEAR (ord_date) = 1993
+--....
+--select * ,
+--case 
+--	when qty < 30 then N'کم فروش' 
+--	else N'پر فروش'
+--	end as sales_class
+--from sales
+--order by qty desc
+--........
+--select * ,DATEDIFF(year,hire_date,getdate()) as experience
+--from employee
+--order by experience desc
+--.....
+--select * , DATEDIFF(year,hire_date,GETDATE())as experience,
+--case 
+--	when DATEDIFF(year,hire_date,GETDATE()) > 30 then 'G1'
+--	when DATEDIFF(year,hire_date,GETDATE()) <= 30 then 'G2'
+--	end as experience_class
+
+--from employee
+--order by experience desc
+--....
+--select * 
+--from sales 
+--where title_id like 'B%'
+--....
+--select * 
+--from titles
+--where price is null
+--...
+--select top 4 title,type,isnull(price,0)as new_price
+--from titles
+--order by new_price desc
+--...
+--select top 3 *
+--from employee
+--order by hire_date desc
+--....
+--select title,type,price
+--from titles
+--where price between 7 and 20
+--...
+--select title , pubdate 
+--from titles
+--where year(pubdate) > '1991' 
+--...
+--select sum(price) , avg(price) , max(price) , min(price) 
+--from titles
+--....
+--select count(*) as count
+--from authors
+--...
+--select type , avg(price) as avg_price --, isnull(avg_price,0) --, isnull(price,0) as real_price 
+--from titles
+--group by type
+--...
+--select count(*) as count ,year(hire_date) as year
+--from employee
+--group by year(hire_date)
+--having count(*) > 5
+--order by count desc
+--...
+--select count(*) as count , state 
+--from authors
+--group by state
+--having count(*) >= 2
+--order by count desc
+--....
+--select avg(price) , year(pubdate) as year
+--from titles
+--group by year(pubdate)
+--....
+--select city
+--from authors
+--group by city
+--...
+--select distinct city
+--from authors
+--....
+--select title,title_id,pub_name from titles as tt
+--inner join publishers as pp 
+--on
+--tt.pub_id = pp.pub_id
+--..
+--select title_id , title , pub_name
+--from titles as tt
+--inner join publishers as pp
+--on 
+--tt.pub_id = pp.pub_id
+--...
+--select titles , title_id , pub_name 
+--from titles as tt
+--inner join publishers as pp
+--on 
+--tt.pub_id = pp.pub_id
+--...
+--select fname + ' ' + lname as fullname , job_desc
+--from employee as ee
+--inner join jobs as jj
+--on 
+--ee.job_id = jj.job_id
+--....
+--select title,type ,qty
+--from titles as tt
+--inner join sales as ss
+--on 
+--tt.title_id = ss.title_id
+--...
+--select type , COUNT(type) as 'count of types'
+--from titles
+--group by type
+--...
+--select type , max(price) as max , min(price) as min, count(type) as count_of_types
+--from titles
+--group by type
+--...
+--select city,state from publishers
+--unionall
+--select city,state from stores
+--unionall
+--select city,state from authors
+--...
+--select city , state from publishers
+--union 
+--select city , state from stores
+--union
+--select city , state from authors
+--...
+--select top 2 job_desc , count(*) as numberofemp
+--from employee as ee
+--inner join jobs as jj
+--on 
+--ee.job_id = jj.job_id
+--group by job_desc
+--order by numberofemp desc
+--...
+--select title , type , price
+--from titles
+--where price = (select max(price) from titles)
+--...
+--select title , type , price
+--from titles
+--where price > ( select avg(price) from titles)
+----..
+
+--select * from 
+--( select 
+--dense_rank() over (partition by type order by price desc) as rownum,
+--title , type , price 
+--from titles) as tt
+--where tt.rownum = 1
+--...
+
+--select title , type , price , (select sum(price) from titles) as sum_price
+--from titles 
+--...
+--select title , type ,price,(select sum(price) from titles) as sum ,
+--price/(select sum(price) from titles) as persent
+--from titles
+--...
+--select type ,price,(select sum(price) from titles)
+--from titles
+--group by type 
+--...
+--with mycte as 
+--(
+
+--)
+--select * , sumprice /(select sum(price) from titles) from mycte
+--with mycte as (
+
+--select type,sum(price) as sumprice 
+--from titles
+--group by type
+--)
+--select * , sumprice/(select sum(price) from titles) as 'p/p'
+--from mycte
+----...
+--with mycte as (
+--select  count(type) as count , type
+--from titles
+--group by type
+--)
+--select * , 
+--case 
+--	when count > 2 then 'G2'
+--	when count < 2 then 'G1'
+--end as condition
+--from mycte
+--..
+--بخش دوم کتاب دیتا بیس انرژی 
+--select distinct [معاونت] from table1
+--...
+--select [معاونت] , count(*) as numofproject
+--from table1
+--group by [معاونت]
+--order by numofproject desc
+--...
+--select sum([قیمت]) as price , [معاونت]
+--from table1
+--group by [معاونت]
+--...
+--select [قیمت] , [نوع]
+--from table1
+--...
+--select [ماه] , [معاونت], count(*) as 'شمارش' 
+--from table1
+--group by [ماه] , [معاونت]d
+--...
+--select * from 
+--(
+--select
+--DENSE_RANK() over (partition by [معاونت] order by [قیمت] desc) as rowNum ,[قیمت] ,[معاونت],[نوع],[ماه]
+--from table1) as tt
+--where tt.rowNum < 4
+--...
+--select [معاونت],[کارفرما] , count(*) as count , (select COUNT(*) from table1) as col,(count(*)*100/(select COUNT(*) from table1))
+--from table1
+--group by [معاونت],[کارفرما]
+--order by count desc
+--...
+--select [معاونت] , count(*) as count
+--from table1
+--group by [معاونت]
+--having count(*) > 20
+--order by count desc
+--...
+--select * , ISNULL(0,[قیمت])
+--from table1
+--where [قیمت] is null
+--...
+--select top 1 * 
+--from table1
+--order by [قیمت] desc
+--...
+--select *
+--from table1
+--where [قیمت] = (select max([قیمت]) from table1)
+--...
+--select * 
+--from table1
+--where [قیمت] >= (select avg([قیمت]) from table1)
+--...
+--select *
+--from table1
+--where [ماه] = N'مهر' and [معاونت] = N'زیرساخت'
+--...
+--select *
+--from table1
+--where  [نوع] = N'مناقصه' and  [قیمت] > 10000000000
+--...
+--select * ,
+--case 
+--	when [قیمت] < 10000000000 then N'G1'
+--	when [قیمت] < 30000000000 then N'G2'
+--	when [قیمت] > 30000000000 then N'G3'
+--end as grouping
+
+--from table1 
+--....
+--select  [معاونت] , COUNT(*) as 'شمارش پروژه',
+--case 
+--	when COUNT(*) < 10 then 'G1'
+--	when COUNT(*) < 30 then 'G2'
+--	when COUNT(*) > 30 then 'G3'
+--end as Grouping
+
+--from table1
+--group by [معاونت]
+--...
+--with mycte as 
+--(
+--select [معاونت] , COUNT(*) as 'شمارش'
+--from table1
+--group by [معاونت]
+--)
+--select * , 
+--case 
+--	when شمارش < 10 then 'G1'
+--	when شمارش < 30 then 'G2'
+--	when شمارش > 30 then 'G3'
+--end as Grouping
+
+--from mycte
+--...
+--select * , (select sum([قیمت]) from table1) as total
+--from table1
+--...
+--SELECT *, SUM([قیمت]) OVER() AS total
+--FROM table1
+--...
+--select * , sum([قیمت]) over() as total , [قیمت]/sum([قیمت]) as a
+--from table1
+
+--select * , sum([قیمت]) over() as tottal,
+--[قیمت] * 1000 / (select sum([قیمت]) from table1) as totalpercent
+--from table1
+--...
+-- with cte as (
+--select [معاونت] , sum([قیمت]) as sum_price 
+--from table1
+--group by [معاونت]
+--)
+--select * , sum_price/( select sum([قیمت]) from table1) as 'percent'
+--from cte
+--...
+--...
+--with mycte as
+--(
+--select [ماه] , COUNT(*) as Shomaresh 
+--from table1
+--group by [ماه]
+--)
+--select * ,
+--case 
+--	when Shomaresh < 10 then 'G1'
+--	when Shomaresh < 20 then 'G2'
+--	when Shomaresh >= 20 then 'G3'
+--end as grouping
+--from mycte
+--order by Shomaresh desc
+--...
+
+--select * from
+--(
+--select
+--DENSE_RANK () over (partition by [ماه] order by [قیمت] desc) as rating , [قیمت] , [کارفرما] , [عنوان] , [نوع] , [معاونت] , [ماه]
+--from table1
+--) as tt
+--where tt.rating < 5
+--...
+--WITH cte AS
+--(
+--    SELECT  -- محاسبه rating در اینجا
+--        DENSE_RANK() OVER (PARTITION BY [ماه] ORDER BY [قیمت] DESC) as rating,
+--        *
+--    FROM table1
+--)
+--SELECT * 
+--FROM cte
+--WHERE rating < 5  -- ✅ همینجا فیلتر می‌کنیم`
+--...
+--دیتابیس جدید north wind
+--select * , CategoryName
+--from Categories 
+--where CategoryName = 'Beverages'
+--...
+--with mycte as
+--( 
+--select * , DATEDIFF(YEAR , HireDate , GETDATE()) as work from Employees
+--)
+--select FirstName , LastName , work
+--from mycte
+--...
+--select FirstName , LastName , DATEDIFF(year,HireDate,GETDATE()) as sabeghe
+--from Employees
+--...
+--select *
+--from Employees
+--where Country = 'usa'
+--..
+--select * 
+--from Orders
+--where Freight > 20 and year(OrderDate) = 1996
+--...
+--select * 
+--from Products
+--where ProductName like '%queso%'
+--...
+--select *
+--from Orders
+--where ShipCountry = 'brazil'
+--...
+--select distinct ShipCountry 
+--from orders
+--...
+--select FirstName , LastName , YEAR(BirthDate) as birthdate , DATEDIFF(year,BirthDate,GETDATE()) as age
+--from Employees
+--...
+--select FirstName , LastName , DATEDIFF(year,BirthDate,GETDATE()) as Age ,
+--case
+--	when DATEDIFF(year,BirthDate,GETDATE()) < 70 then 'G1'
+--	when DATEDIFF(year,BirthDate,GETDATE()) > 70 then 'G2'
+--end as Grouping
+--from Employees
+--...
+--select * , UnitPrice * Quantity as 
+--from [Order Details]
+--...
+--select top 4 * , UnitPrice * Quantity as total
+--from [Order Details]
+--order by  Quantity desc
+--...
+--select COUNT(*)
+--from Customers
+--...
+--select *
+--from Customers
+--where Country in ('sweden' , 'brazil')
+--...
+--select top 1 * , year(OrderDate) as 'year'
+--from Orders
+--order by year desc
+--...
+--select COUNT(*) as 'customers' , Country
+--from Customers
+--group by Country
+--...
+--select COUNT(*) as 'count' , ContactTitle
+--from Customers
+--group by ContactTitle
+--order by count desc
+--...
+--select ProductID , ProductName , ContactName
+--from Products
+--inner join Suppliers 
+--on Products.SupplierID = Suppliers.SupplierID
+--...
+--select COUNT(*) , CategoryName
+--from Products as pp
+--inner join Categories as cc
+--on pp.CategoryID = cc.CategoryID
+--group by CategoryName
+--order by COUNT(*) desc
+--...
+--select ProductID , ProductName
+--from Products 
+--where UnitsInStock < ReorderLevel
+--...
+--select top 5 *
+--from Orders
+--where MONTH(OrderDate) = 2
+--order by Freight desc
+--...
+--select *
+--from Customers as cc
+--left join Orders as oo
+--on cc.CustomerID = oo.CustomerID
+--where EmployeeID is null
+--...
+--select top 1 * from 
+--(
+--select COUNT(*) as numoforders , EmployeeID from Orders
+--group by EmployeeID
+--) as tt
+--inner join Employees as ee
+--on 
+--ee.EmployeeID = tt.EmployeeID
+--order by numoforders desc
+--...
+--select od.orderID , firstname + ' ' + lastname as fullname , sum(unitprice * quantity) as totalsales
+--from Orders as oo
+
+--inner join [Order Details] as od
+--on oo.orderID = od.orderID
+
+--inner join employees as ee
+--on oo.employeeID = ee.employeeID
+
+----where unitprice * quantity > 10000
+--group by firstname + ' ' + lastname , od.orderID
+
+--go
+
+--select OrderID , sum(unitprice * quantity)
+--from [Order Details]
+--group by OrderID
+
+--go
+
+--select oo.OrderID , FirstName + ' ' + LastName as Full_name , SUM(quantity * unitprice) as Total_sales
+--from Orders as oo
+
+--inner join [Order Details] as od
+--on oo.OrderID = od.OrderID
+--inner join Employees as ee
+--on ee.EmployeeID = oo.EmployeeID
+
+--group by FirstName + ' ' + LastName , oo.OrderID
+--...
+--select * from
+--(select 
+--DENSE_RANK() over (partition by month(orderdate) order by day(orderdate) desc) as rownum , MONTH(orderdate) as monthorder , OrderID ,EmployeeID , CustomerID , DAY(orderdate) as dayorder
+--from Orders) as t
+--where t.rownum = 1
+--...
+--select o.OrderID,FirstName + ' ' + LastName as FullName , sum(quantity * UnitPrice) as Totalsales
+--from Orders as o
+
+--inner join [Order Details] as oo
+--on o.OrderID = oo.OrderID
+
+--inner join Employees as ee
+--on o.EmployeeID = ee.EmployeeID
+
+--where quantity * UnitPrice > 10000
+--group by FirstName + ' ' + LastName , o.OrderID
+--.....
+--select COUNT(*) as number_of_customers , ContactTitle
+--from Customers
+--group by ContactTitle
+--order by number_of_customers desc
+--...
+--select pp.ProductID , ProductName , ss.ContactName
+--from Products as pp
+--inner join Suppliers as ss
+--on pp.SupplierID = ss.SupplierID
+--...
+--select COUNT(*) as tedada_mahsol , cc.CategoryName
+--from Products as pp
+--inner join Categories as cc
+--on cc.CategoryID = pp.CategoryID
+--group by CategoryName
+--order by tedada_mahsol desc
+--...
+--select * 
+--from Products
+--where UnitsInStock < ReorderLevel
+--...
+--select top(5) * , MONTH(orderdate) 
+--from Orders
+--where MONTH(orderdate) = 2
+--order by Freight desc
+--...
+--select * 
+--from Customers as cc
+--left join Orders as oo
+--on oo.CustomerID = cc.CustomerID
+--where EmployeeID is null
+--...
+--select top 1 count(*) as sefaresh , ee.EmployeeID 
+--from Orders as oo
+--inner join Employees as ee
+--on ee.EmployeeID = oo.EmployeeID
+--group by ee.EmployeeID
+--order by sefaresh desc
+--...
+--select top 1 * from 
+--(
+--select COUNT(*) as numberoforders , EmployeeID
+--from Orders
+--group by EmployeeID
+--) as tt
+--inner join Employees as ee
+--on tt.EmployeeID = ee.EmployeeID
+--order by numberoforders desc
+--...
+--select FirstName + ' ' + LastName as fullname , sum(unitprice * quantity) as totalsales
+--from orders as oo
+--inner join [Order Details] as od
+--on od.OrderID = oo.OrderID
+--inner join Employees as ee
+--on ee.EmployeeID = oo.EmployeeID
+--where unitprice * quantity > 10000
+--group by FirstName + ' ' + LastName
+--...
+
+
+

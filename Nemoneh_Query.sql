@@ -1,0 +1,89 @@
+--select top 10 
+--*
+--from DimCustomer
+--.............................
+--select FirstName , LastName , YearlyIncome , EnglishOccupation
+--from DimCustomer
+--where EnglishOccupation = 'Management'
+--.......................
+--select top 10
+--FirstName , LastName , YearlyIncome
+--from DimCustomer
+--order by YearlyIncome desc
+--.................................
+--select *
+--from DimCustomer
+--where EnglishOccupation = 'Management' and YearlyIncome between 80000 and 100000
+--......................................
+--select 
+--FirstName,
+--LastName,
+--GeographyKey
+--from DimCustomer
+--where GeographyKey in (1,4,6)
+--.......................................
+--tamrin1
+--select top 10
+--EnglishProductName,
+--Color,
+--ListPrice
+--from DimProduct
+--........................
+--select 
+--FirstName,
+--LastName,
+--Title
+--from DimEmployee
+--where Title = 'vice president of engineering'
+--..........................
+--select FirstName,LastName,YearlyIncome , TotalChildren
+--from DimCustomer
+--where TotalChildren <1 and YearlyIncome > 100000
+--......................................................................................
+--select fi.ProductKey , dp.EnglishProductName , SalesAmount
+--from FactInternetSales as fi
+--join DimProduct as dp on dp.ProductKey = fi.ProductKey
+--........................
+--SELECT 
+--    Cust.CustomerKey,
+--    Cust.FirstName,
+--    Cust.LastName
+--FROM DimCustomer AS Cust
+--LEFT JOIN FactInternetSales AS Sales 
+--    ON Cust.CustomerKey = Sales.CustomerKey
+--WHERE Sales.SalesOrderNumber IS NULL
+--.........................
+--SELECT 
+--    c.EnglishOccupation,
+--    COUNT(*) AS TotalCustomers,
+--    SUM(CASE WHEN c.YearlyIncome > 50000 THEN 1 ELSE 0 END) AS HighIncomeCustomers
+--FROM DimCustomer AS c
+--GROUP BY c.EnglishOccupation
+--.............................
+--select 
+--SalesTerritoryRegion , sum(SalesAmount) as sales , sum(OrderQuantity) as quantity
+--from FactInternetSales as fi
+--join DimSalesTerritory as dt on dt.SalesTerritoryKey = fi.SalesTerritoryKey
+--group by SalesTerritoryRegion
+--order by quantity , sales
+--................................
+--SELECT 
+--EnglishProductCategoryName ,
+--sum(SalesAmount)
+--FROM DimProduct as d
+--JOIN DimProductSubcategory as dps ON d.ProductSubcategoryKey = dps.ProductSubcategoryKey
+--INNER JOIN DimProductCategory as dpc ON dps.ProductCategoryKey = dpc.ProductCategoryKey 
+--INNER JOIN FactInternetSales as fi ON d.ProductKey = fi.ProductKey
+--group by EnglishProductCategoryName
+--having sum(SalesAmount) > 5000000
+--....................................
+--select 
+--dc.CustomerKey , dc.FirstName, dc.LastName ,
+--count(fi.SalesOrderNumber) as shoamresh , 
+--sum(SalesAmount)
+--from DimCustomer as dc
+--join FactInternetSales as fi on fi.CustomerKey = dc.CustomerKey
+--group by dc.CustomerKey , dc.FirstName, dc.LastName
+--having sum(SalesAmount) between 1000 and 5000
+--.......................................
+
